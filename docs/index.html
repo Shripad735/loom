@@ -19,33 +19,39 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b5aa6'/%3E%3Cpath d='M24 14v30h22v8H16V14z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
+  @font-face{
+    font-family:"Google Sans";
+    src:url("fonts/google-sans.woff2") format("woff2");
+    font-weight:400 700;
+    font-style:normal;
+    font-display:swap;
+  }
   :root{
     --ink:#101418; --muted:#5b6572; --faint:#8a94a1;
     --line:#e5e9ef; --line-soft:#eef1f5;
     --accent:#2b5aa6; --accent-dark:#1f4788;
     --bg:#ffffff; --panel:#f7f9fb;
-    --sans:-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Segoe UI", system-ui, Arial, sans-serif;
+    --sans:"Google Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
     --mono:"SF Mono","Cascadia Code","Cascadia Mono",Consolas,monospace;
     --wrap:1240px;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important} }
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
   .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:50}
   .skip:focus{left:12px;top:12px}
 
-  /* Nav */
-  header.site{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft);z-index:20}
-  .nav{display:flex;align-items:center;gap:28px;height:60px}
+  header.site{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);z-index:20}
+  .nav{display:flex;align-items:center;gap:28px;height:62px}
   .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;color:var(--ink);letter-spacing:-.02em}
   .brand:hover{text-decoration:none}
   .brand svg{flex:none}
-  .nav nav{display:flex;gap:24px;margin-left:auto}
+  .nav nav{display:flex;gap:26px;margin-left:auto}
   .nav nav a{color:var(--muted);font-size:14px;font-weight:500}
   .nav nav a:hover{color:var(--ink);text-decoration:none}
   .btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--sans);padding:9px 18px;border-radius:8px;border:1px solid transparent;cursor:pointer;transition:background .15s ease,border-color .15s ease}
@@ -58,8 +64,7 @@
   .btn-ghost:hover{border-color:#c9d2de;background:var(--panel)}
   .nav .btn{padding:7px 14px}
 
-  /* Hero */
-  .hero{padding:112px 0 8px;text-align:center}
+  .hero{padding-top:112px;text-align:center}
   .eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 22px}
   .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
   h1{font-size:clamp(40px,5.6vw,66px);line-height:1.07;letter-spacing:-.035em;font-weight:700;margin:0 auto 22px;max-width:920px}
@@ -69,56 +74,68 @@
   .trust{margin:18px 0 0;font:12.5px var(--mono);letter-spacing:.08em;color:var(--faint)}
   .shot{margin:60px auto 0;max-width:1180px}
   .shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(16,24,40,.10),0 4px 14px rgba(16,24,40,.06)}
-  .shot figcaption{margin-top:12px;font-size:13.5px;color:var(--faint);text-align:center}
+  .shot figcaption{margin-top:14px;font-size:13.5px;color:var(--faint);text-align:center}
 
-  section{padding:124px 0 0}
-  .sec-eyebrow{display:block;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
-  h2{font-size:clamp(27px,3.4vw,38px);letter-spacing:-.03em;line-height:1.15;margin:0 0 14px;font-weight:700}
-  .sub{color:var(--muted);font-size:17px;max-width:680px;margin:0 0 48px}
-  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .card{border:1px solid var(--line);border-radius:14px;padding:32px 28px;background:#fff;transition:box-shadow .18s ease,border-color .18s ease}
-  .card:hover{border-color:#d3dce8;box-shadow:0 10px 30px rgba(16,24,40,.06)}
-  .card h3{margin:0 0 8px;font-size:16.5px;letter-spacing:-.01em}
-  .card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65}
-  .num{display:inline-block;font:700 12px var(--mono);color:var(--accent);border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:3px 8px;margin-bottom:16px}
+  section{padding-top:144px}
+  #action{padding-top:184px}
+  .sec-eyebrow{display:block;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+  h2{font-size:clamp(29px,3.6vw,42px);letter-spacing:-.03em;line-height:1.15;margin:0 0 16px;font-weight:700}
+  .sub{color:var(--muted);font-size:17px;max-width:700px;margin:0 0 52px}
+  .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:34px 30px;background:#fff;transition:box-shadow .18s ease,border-color .18s ease}
+  .card:hover{border-color:#d3dce8;box-shadow:0 12px 32px rgba(16,24,40,.06)}
+  .card h3{margin:0 0 10px;font-size:17px;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+  .num{display:inline-block;font:700 12px var(--mono);color:var(--accent);border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:3px 8px;margin-bottom:18px}
 
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-  .split .shot{margin:0}
-  .split p{color:var(--muted);font-size:16.5px;margin:0 0 16px}
-  .split p strong{color:var(--ink)}
-  .ticks{list-style:none;margin:18px 0 0;padding:0}
-  .ticks li{position:relative;padding-left:26px;margin:0 0 9px;color:var(--muted);font-size:15px}
-  .ticks li::before{content:"";position:absolute;left:2px;top:9px;width:14px;height:8px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-48deg)}
-  .ticks li strong{color:var(--ink);font-weight:600}
+  /* Carousel */
+  .carousel{max-width:1180px;margin:0 auto}
+  .viewport{position:relative;aspect-ratio:1440/768;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0f141a;box-shadow:0 24px 60px rgba(16,24,40,.10),0 4px 14px rgba(16,24,40,.06)}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;pointer-events:none}
+  .slide.active{opacity:1;pointer-events:auto}
+  .slide img{width:100%;height:100%;object-fit:cover;display:block}
+  .controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px}
+  .arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:19px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+  .arrow:hover{border-color:#c9d2de;background:var(--panel)}
+  .dots{display:flex;gap:9px;align-items:center}
+  .dot{width:11px;height:11px;border-radius:50%;border:0;background:#cbd5e1;cursor:pointer;padding:0}
+  .dot:hover{background:#9fb4cc}
+  .dot.active{background:var(--accent)}
+  .cap{text-align:center;color:var(--muted);margin:16px auto 0;font-size:15px;min-height:28px;max-width:640px}
+  .cols3plain{margin-top:64px}
+  .cols3plain h3{margin:0 0 8px;font-size:16px}
+  .cols3plain p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
 
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:56px 0 4px}
-  .stat b{display:block;font-size:29px;letter-spacing:-.03em;line-height:1.1}
-  .stat span{color:var(--muted);font-size:13.5px}
-  .keys{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14.5px;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:64px 0 8px}
+  .stat b{display:block;font-size:31px;letter-spacing:-.03em;line-height:1.1}
+  .stat span{color:var(--muted);font-size:14px}
+  .keys{display:flex;flex-wrap:wrap;gap:14px 30px;font-size:15px;color:var(--muted)}
   kbd{font:600 12px var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px;margin-right:4px;white-space:nowrap}
-  pre{background:#0f141a;color:#dbe4ef;border-radius:12px;padding:20px 22px;overflow-x:auto;font:13.5px/1.7 var(--mono);margin:0}
+  pre{background:#0f141a;color:#dbe4ef;border-radius:14px;padding:24px 26px;overflow-x:auto;font:13.5px/1.75 var(--mono);margin:0}
   pre .c{color:#7d8aa0}
-  .install-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .install-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+  .install-grid>*{min-width:0}
   ol.steps{margin:0;padding-left:22px;color:var(--muted)}
-  ol.steps li{margin-bottom:12px;font-size:15.5px}
+  ol.steps li{margin-bottom:14px;font-size:16px}
   ol.steps strong{color:var(--ink)}
   code.inline{font:13px var(--mono);background:var(--panel);border:1px solid var(--line-soft);border-radius:5px;padding:1px 6px;color:var(--ink)}
 
-  .final{text-align:center;padding:110px 0 90px}
-  .final h2{font-size:clamp(30px,4vw,44px)}
-  .final p{color:var(--muted);max-width:520px;margin:0 auto 30px;font-size:17px}
-  footer{padding:56px 0 44px}
+  .final{text-align:center;padding-top:128px;padding-bottom:40px}
+  .final h2{font-size:clamp(32px,4.4vw,48px)}
+  .final p{color:var(--muted);max-width:540px;margin:0 auto 32px;font-size:17px}
+  footer{padding:72px 0 48px}
   .foot{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;font-size:13.5px;color:var(--muted)}
   .foot nav{display:flex;gap:22px;margin-left:auto}
   .foot a{color:var(--muted)}
   .foot a:hover{color:var(--ink)}
 
-  @media (max-width:860px){
-    .hero{padding-top:64px}
-    .cols3,.split,.install-grid{grid-template-columns:1fr}
-    .stats{grid-template-columns:repeat(2,1fr);gap:26px 20px}
+  @media (max-width:960px){
+    .cols3,.install-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr);gap:30px 20px}
     .nav nav{display:none}
-    section{padding-top:64px}
+    section{padding-top:96px}
+    .hero{padding-top:72px}
+    .wrap{padding:0 20px}
   }
 </style>
 </head>
@@ -133,23 +150,22 @@
     </a>
     <nav aria-label="Sections">
       <a href="#why">Why</a>
-      <a href="#views">Views</a>
-      <a href="#json">JSON</a>
+      <a href="#action">In action</a>
       <a href="#keys">Shortcuts</a>
+      <a href="#install">Install</a>
     </nav>
     <a class="btn btn-dark" href="https://github.com/Shripad735/loom" style="margin-left:auto">GitHub</a>
   </div>
 </header>
 
 <main id="main">
-  <!-- Hero -->
   <div class="wrap hero" id="top">
     <p class="eyebrow">For the agentic era</p>
     <h1>Markdown, read at the speed you work.</h1>
     <p class="lede">You go through <strong>.md files all day</strong>: plans, specs, prompts, memory. An IDE wants a minute to boot. <strong>Loom opens instantly</strong>: a 1.4&nbsp;MB native Rust app for reading and editing Markdown and JSON.</p>
     <div class="cta">
       <a class="btn btn-accent" href="https://github.com/Shripad735/loom">Get Loom on GitHub</a>
-      <a class="btn btn-ghost" href="#views">See it in action</a>
+      <a class="btn btn-ghost" href="#action">See it in action</a>
     </div>
     <p class="trust">MIT licensed · Windows 10/11 · 1.4 MB · No installer</p>
 
@@ -159,7 +175,6 @@
     </figure>
   </div>
 
-  <!-- Why -->
   <section class="wrap" id="why">
     <span class="sec-eyebrow">Why Loom</span>
     <h2>Your IDE is busy booting.<br>Loom is already open.</h2>
@@ -183,49 +198,47 @@
     </div>
   </section>
 
-  <!-- Split -->
-  <section class="wrap" id="views">
-    <div class="split">
-      <figure class="shot">
-        <img src="images/split-view.png" width="1440" height="768" alt="Loom in Split view: Markdown source on the left, rendered preview on the right, with the Contents outline open.">
-        <figcaption>Split view with Contents: jump between headings without losing your place.</figcaption>
-      </figure>
+  <section class="wrap" id="action">
+    <span class="sec-eyebrow">In action</span>
+    <h2>See it. Read it. Edit it.</h2>
+    <p class="sub">Real screenshots from the app. Three views for Markdown, and a JSON surface that checks itself while you type.</p>
+
+    <div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="Loom screenshots">
+      <div class="viewport">
+        <figure class="slide active" data-caption="Read view: the rendered document, exactly as written.">
+          <img src="images/read-view.png" width="1440" height="768" alt="Loom Read view showing the Big-O Notation document with a complexity table and code block.">
+        </figure>
+        <figure class="slide" data-caption="Split view with Contents: jump between headings without losing your place.">
+          <img src="images/split-view.png" width="1440" height="768" alt="Loom Split view: Markdown source beside the rendered preview, with the Contents outline open.">
+        </figure>
+        <figure class="slide" data-caption="JSON in Split: source and structure, side by side.">
+          <img src="images/json-view.png" width="1440" height="768" alt="Loom editing a JSON file in Split view: source on the left, highlighted structured preview on the right.">
+        </figure>
+      </div>
+      <p class="cap" id="carousel-cap" aria-live="polite">Read view: the rendered document, exactly as written.</p>
+      <div class="controls">
+        <button class="arrow" id="car-prev" type="button" aria-label="Previous screenshot">&#8592;</button>
+        <div class="dots" id="car-dots" role="tablist" aria-label="Choose screenshot"></div>
+        <button class="arrow" id="car-next" type="button" aria-label="Next screenshot">&#8594;</button>
+      </div>
+    </div>
+
+    <div class="cols3 cols3plain">
       <div>
-        <span class="sec-eyebrow">Views</span>
-        <h2>Three views.<br>One keystroke.</h2>
-        <p><strong>Read</strong> when you're going through a document. <strong>Edit</strong> when you need to change a line. <strong>Split</strong> when both matter.</p>
-        <p>Contents follows your headings, Find searches wherever you are, and tables, checklists, code blocks, footnotes and images render as written.</p>
-        <ul class="ticks">
-          <li><strong>Ctrl+3 / Ctrl+1 / Ctrl+2</strong>: Read, Edit, Split</li>
-          <li><strong>Ctrl+Shift+O</strong>: Contents outline</li>
-          <li><strong>Ctrl+F</strong>: Find in the current view</li>
-        </ul>
+        <h3>Read</h3>
+        <p>Markdown opens rendered: headings, tables, checklists, code blocks and footnotes, with images resolved relative to the file.</p>
+      </div>
+      <div>
+        <h3>Split</h3>
+        <p>Source and preview together. Contents follows your headings, and Find searches whichever view you're in.</p>
+      </div>
+      <div>
+        <h3>JSON</h3>
+        <p>Live valid or invalid status, Format JSON for a two-space pretty print, and top-level keys in the outline. Invalid JSON can still be saved.</p>
       </div>
     </div>
   </section>
 
-  <!-- JSON -->
-  <section class="wrap" id="json">
-    <div class="split">
-      <div>
-        <span class="sec-eyebrow">JSON</span>
-        <h2>JSON, without the guesswork.</h2>
-        <p>Agents configure themselves with JSON. Loom <strong>validates as you type</strong>, pretty-prints on request, and previews the structure with top-level keys in the outline, while still letting you save a deliberate edit.</p>
-        <p>Encoding and line endings are preserved on save: your files come back the way they arrived.</p>
-        <ul class="ticks">
-          <li><strong>Live valid / invalid</strong> status</li>
-          <li><strong>Format JSON</strong>: two-space indent, one click</li>
-          <li><strong>Set Loom as your default app</strong> for <code class="inline">.json</code> files</li>
-        </ul>
-      </div>
-      <figure class="shot">
-        <img src="images/json-view.png" width="1440" height="768" alt="Loom editing a JSON file in Split view: source on the left, highlighted structured preview on the right.">
-        <figcaption>JSON in Split: source and structure, side by side.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Stats -->
   <section class="wrap" aria-label="Loom at a glance">
     <div class="stats">
       <div class="stat"><b>1.4 MB</b><span>single portable executable</span></div>
@@ -235,7 +248,6 @@
     </div>
   </section>
 
-  <!-- Shortcuts -->
   <section class="wrap" id="keys">
     <span class="sec-eyebrow">Shortcuts</span>
     <h2>Keyboard first.</h2>
@@ -251,7 +263,6 @@
     </div>
   </section>
 
-  <!-- Install -->
   <section class="wrap" id="install">
     <div class="install-grid">
       <div>
@@ -270,7 +281,6 @@ cargo build --release --locked
     </div>
   </section>
 
-  <!-- Final -->
   <section class="wrap final">
     <h2>Open the file.<br>Skip the launch.</h2>
     <p>Loom is small enough to forget it's there, until you need it, which is only a double-click away.</p>
@@ -292,5 +302,58 @@ cargo build --release --locked
     <span>Windows 10/11 only.</span>
   </div>
 </footer>
+
+<script>
+(function () {
+  var box = document.getElementById("carousel");
+  if (!box) return;
+  var slides = Array.prototype.slice.call(box.querySelectorAll(".slide"));
+  var cap = document.getElementById("carousel-cap");
+  var dotsWrap = document.getElementById("car-dots");
+  var prev = document.getElementById("car-prev");
+  var next = document.getElementById("car-next");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var index = 0, timer = null;
+
+  var dots = slides.map(function (_, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "dot" + (i === 0 ? " active" : "");
+    b.setAttribute("aria-label", "Show screenshot " + (i + 1) + " of " + slides.length);
+    b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    b.addEventListener("click", function () { go(i); restart(); });
+    dotsWrap.appendChild(b);
+    return b;
+  });
+
+  function go(i) {
+    index = (i + slides.length) % slides.length;
+    slides.forEach(function (s, k) { s.classList.toggle("active", k === index); });
+    dots.forEach(function (d, k) {
+      d.classList.toggle("active", k === index);
+      d.setAttribute("aria-selected", k === index ? "true" : "false");
+    });
+    cap.textContent = slides[index].getAttribute("data-caption") || "";
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function start() {
+    stop();
+    if (reduced) return;
+    timer = setInterval(function () {
+      if (!document.hidden) go(index + 1);
+    }, 4500);
+  }
+  function restart() { start(); }
+
+  prev.addEventListener("click", function () { go(index - 1); restart(); });
+  next.addEventListener("click", function () { go(index + 1); restart(); });
+  box.addEventListener("mouseenter", stop);
+  box.addEventListener("mouseleave", start);
+  box.addEventListener("focusin", stop);
+  box.addEventListener("focusout", start);
+  go(0);
+  start();
+})();
+</script>
 </body>
 </html>
