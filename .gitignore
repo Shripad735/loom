@@ -52,3 +52,6 @@ $RECYCLE.BIN/
 *.bak
 *.orig
 *-acl-recovery/
+
+# Video editing workspace (source recording, frames, intermediates)
+/video-edit/

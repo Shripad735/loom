@@ -1,5 +1,7 @@
 # Loom
 
+**[Product page](https://shripad735.github.io/loom/)** · [Source](https://github.com/Shripad735/loom) · [MIT](LICENSE)
+
 Loom is a portable Windows reader and editor for Markdown and JSON. Run `Loom.exe` and choose **Open**, drop files into the window, or select Loom from **Open with** in Windows — including as the default app for `.md` and `.json` files. Loom opens files as tabs in one window. Opening the same file again selects its existing tab.
 
 Markdown files open in **Read**. Switch to **Edit** for the source or **Split** for a live preview beside it. **Contents** jumps to headings. **Find** searches rendered text in Read and source in Edit or Split. Open **More actions** for Save As, themes, and file details.
