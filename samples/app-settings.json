@@ -1,0 +1,31 @@
+{
+  "application": "Loom",
+  "version": "0.4.0",
+  "release": {
+    "channel": "stable",
+    "date": "2026-12-12"
+  },
+  "features": [
+    "markdown",
+    "json",
+    "read",
+    "edit",
+    "split"
+  ],
+  "editor": {
+    "theme": "light",
+    "fontSize": 14,
+    "tabSize": 2,
+    "wordWrap": true
+  },
+  "shortcuts": {
+    "save": "Ctrl+S",
+    "find": "Ctrl+F",
+    "contents": "Ctrl+Shift+O"
+  },
+  "metrics": {
+    "openTabs": 3,
+    "wordCount": 412,
+    "validJson": true
+  }
+}

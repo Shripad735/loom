@@ -1,0 +1,54 @@
+# Build output
+/target/
+
+# Compiled binaries (build with `cargo build --release`)
+*.exe
+*.dll
+*.pdb
+*.lib
+*.obj
+
+# Screen recordings / media (not published yet)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wmv
+*.flv
+*.m4v
+*.mp3
+*.wav
+
+# Secrets and local credentials
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.secret
+*secret*
+*credential*
+*.token
+*.npmrc
+*.netrc
+*.cargo-credentials
+
+# Local editor and tooling state
+.vscode/
+.idea/
+*.swp
+*~
+*.log
+
+# Windows shell artifacts
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+# Local backups and recovery files
+*.bak
+*.orig
+*-acl-recovery/

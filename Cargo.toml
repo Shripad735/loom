@@ -1,0 +1,29 @@
+[package]
+name = "loom"
+version = "0.4.0"
+edition = "2024"
+description = "A compact Windows editor and previewer for Markdown and JSON files"
+
+[dependencies]
+percent-encoding = "2.3"
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+rfd = { version = "0.18", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tao = { version = "0.38", default-features = false, features = ["rwh_06"] }
+tempfile = "3"
+windows-sys = { version = "0.61", features = ["Win32_Graphics_Dwm", "Win32_Security", "Win32_System_DataExchange", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+wry = { version = "0.58", default-features = false }
+
+[build-dependencies]
+winresource = { version = "0.1", default-features = false }
+
+[profile.release]
+opt-level = "z"
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[[bin]]
+name = "Loom"
+path = "src/main.rs"
