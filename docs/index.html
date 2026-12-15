@@ -109,6 +109,7 @@
   .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:64px 0 8px}
   .stat b{display:block;font-size:31px;letter-spacing:-.03em;line-height:1.1}
   .stat span{color:var(--muted);font-size:14px}
+  .fineprint{margin:18px 0 0;color:var(--faint);font-size:13.5px;line-height:1.6}
   .keys{display:flex;flex-wrap:wrap;gap:14px 30px;font-size:15px;color:var(--muted)}
   kbd{font:600 12px var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px;margin-right:4px;white-space:nowrap}
   pre{background:#0f141a;color:#dbe4ef;border-radius:14px;padding:24px 26px;overflow-x:auto;font:13.5px/1.75 var(--mono);margin:0}
@@ -154,7 +155,7 @@
       <a href="#keys">Shortcuts</a>
       <a href="#install">Install</a>
     </nav>
-    <a class="btn btn-dark" href="https://github.com/Shripad735/loom" style="margin-left:auto">GitHub</a>
+    <a class="btn btn-dark" href="https://github.com/Shripad735/loom/releases/latest/download/Loom.exe" style="margin-left:auto">Download</a>
   </div>
 </header>
 
@@ -164,10 +165,10 @@
     <h1>Markdown, read at the speed you work.</h1>
     <p class="lede">You go through <strong>.md files all day</strong>: plans, specs, prompts, memory. An IDE wants a minute to boot. <strong>Loom opens instantly</strong>: a 1.4&nbsp;MB native Rust app for reading and editing Markdown and JSON.</p>
     <div class="cta">
-      <a class="btn btn-accent" href="https://github.com/Shripad735/loom">View source on GitHub</a>
+      <a class="btn btn-accent" href="https://github.com/Shripad735/loom/releases/latest/download/Loom.exe">Download for Windows</a>
       <a class="btn btn-ghost" href="#action">See it in action</a>
     </div>
-    <p class="trust">MIT licensed · Windows 10/11 · 1.4 MB · No installer</p>
+    <p class="trust">v0.4.0 · Windows 10/11 · 1.4 MB · MIT licensed · No installer</p>
 
     <figure class="shot">
       <img src="images/read-view.png" width="1440" height="768" alt="Loom reading a Markdown file: the Big-O Notation document rendered with headings, a complexity table, and a code block.">
@@ -269,12 +270,13 @@
         <span class="sec-eyebrow">Install</span>
         <h2>One file. No installer.</h2>
         <ol class="steps">
-          <li><strong><a href="#build-from-source">Build Loom from source</a></strong> with Rust and the Windows SDK; there is no prebuilt release yet.</li>
-          <li><strong>Copy <code class="inline">Loom.exe</code> somewhere short</strong>, like <code class="inline">%LOCALAPPDATA%\Programs\Loom</code>.</li>
+          <li><strong>Download <code class="inline">Loom.exe</code></strong> from <a href="https://github.com/Shripad735/loom/releases/latest">GitHub Releases</a>.</li>
+          <li><strong>Move it somewhere short</strong>, like <code class="inline">%LOCALAPPDATA%\Programs\Loom</code>. Keep the path free of spaces.</li>
           <li><strong>Open a file.</strong> Double-click, drag-and-drop, or Open&nbsp;with, and make it your default <code class="inline">.json</code> app if you like.</li>
         </ol>
+        <p class="fineprint">Not code-signed: Windows may show a SmartScreen warning on first run. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
       </div>
-      <pre aria-label="Build commands"><span class="c" id="build-from-source"># from the repository root</span>
+      <pre aria-label="Build commands"><span class="c" id="build-from-source"># or build from source (Rust + Windows SDK)</span>
 cargo build --release --locked
 
 <span class="c"># output: target\release\Loom.exe  (1.4 MB)</span></pre>
@@ -285,8 +287,8 @@ cargo build --release --locked
     <h2>Open the file.<br>Skip the launch.</h2>
     <p>Loom is small enough to forget it's there, until you need it, which is only a double-click away.</p>
     <div class="cta">
-      <a class="btn btn-accent" href="https://github.com/Shripad735/loom">View source on GitHub</a>
-      <a class="btn btn-ghost" href="https://github.com/Shripad735/loom#build-from-source">Build from source</a>
+      <a class="btn btn-accent" href="https://github.com/Shripad735/loom/releases/latest/download/Loom.exe">Download for Windows</a>
+      <a class="btn btn-ghost" href="https://github.com/Shripad735/loom">View source on GitHub</a>
     </div>
   </section>
 </main>

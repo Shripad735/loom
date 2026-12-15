@@ -1,6 +1,10 @@
 # Loom
 
-**[Source on GitHub](https://github.com/Shripad735/loom)** · [Product page](https://shripad735.github.io/loom/) · [MIT](LICENSE)
+**[Product page](https://shripad735.github.io/loom/)** · **[Download](https://github.com/Shripad735/loom/releases/latest/download/Loom.exe)** · [Source](https://github.com/Shripad735/loom) · [MIT](LICENSE)
+
+## Download
+
+**[Download Loom.exe](https://github.com/Shripad735/loom/releases/latest/download/Loom.exe)** — 1.4 MB, Windows 10/11. All versions are in [Releases](https://github.com/Shripad735/loom/releases).
 
 Loom is a portable Windows reader and editor for Markdown and JSON. Run `Loom.exe` and choose **Open**, drop files into the window, or select Loom from **Open with** in Windows — including as the default app for `.md` and `.json` files. Loom opens files as tabs in one window. Opening the same file again selects its existing tab.
 
@@ -26,10 +30,14 @@ Loom supports tables, checklists, code blocks, footnotes, and images. Local imag
 
 ## Install
 
-Build Loom from source (see below), then copy `Loom.exe` to a **short folder path
-without spaces**, for example
-`%LOCALAPPDATA%\Programs\Loom\Loom.exe`, and register that copy for file
-associations. Windows WebView2 can fail to start (`0x8000FFFF`) when the
+1. Download `Loom.exe` from [Releases](https://github.com/Shripad735/loom/releases/latest).
+2. Copy it to a **short folder path without spaces**, for example
+   `%LOCALAPPDATA%\Programs\Loom\Loom.exe`.
+3. Double-click it, or right-click a `.md` or `.json` file and choose
+   **Open with** → **Choose another app** → **Loom** → **Always**.
+
+The executable is not code signed, so Windows SmartScreen may warn on the first
+run: choose **More info**, then **Run anyway**. Windows WebView2 can fail to start (`0x8000FFFF`) when the
 executable lives under a deeply nested path that contains spaces, such as a
 project folder inside `D:\Side Projects\MD Editor\`. Loom also detects a spaced
 path at startup and relaunches itself from a spaceless copy, but running the
