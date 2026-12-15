@@ -1,6 +1,6 @@
 # Loom
 
-**[Download Loom.exe](https://github.com/Shripad735/loom/releases/latest/download/Loom.exe)** · [Product page](https://shripad735.github.io/loom/) · [Source](https://github.com/Shripad735/loom) · [MIT](LICENSE)
+**[Source on GitHub](https://github.com/Shripad735/loom)** · [Product page](https://shripad735.github.io/loom/) · [MIT](LICENSE)
 
 Loom is a portable Windows reader and editor for Markdown and JSON. Run `Loom.exe` and choose **Open**, drop files into the window, or select Loom from **Open with** in Windows — including as the default app for `.md` and `.json` files. Loom opens files as tabs in one window. Opening the same file again selects its existing tab.
 
@@ -26,7 +26,8 @@ Loom supports tables, checklists, code blocks, footnotes, and images. Local imag
 
 ## Install
 
-Copy `Loom.exe` to a **short folder path without spaces**, for example
+Build Loom from source (see below), then copy `Loom.exe` to a **short folder path
+without spaces**, for example
 `%LOCALAPPDATA%\Programs\Loom\Loom.exe`, and register that copy for file
 associations. Windows WebView2 can fail to start (`0x8000FFFF`) when the
 executable lives under a deeply nested path that contains spaces, such as a
